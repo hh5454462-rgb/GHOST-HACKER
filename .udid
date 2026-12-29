@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHOST HACKER- New Year Card Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080912;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:25px 12px;
+ background:linear-gradient(130deg,#160b29,#35105a,#090b19);
+ border-bottom:1px solid #7739a5;
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:4px;color:#d6a2ff}
+header h1{font-size:24px;margin:12px 0}
+header p{color:#c6b6d8;font-size:13px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{
+ background:#151626;border:1px solid #34334d;
+ border-radius:15px;padding:17px;min-width:0;
+}
+h2{font-size:19px;color:#d9a5ff}
+label{display:block;margin:14px 0 7px;font-size:13px;color:#d8c8ec}
+input,textarea,select{
+ width:100%;padding:12px;background:#090b19;
+ border:1px solid #51416e;color:white;border-radius:8px;
+ font-size:14px;
+}
+input[type=color]{height:45px;padding:4px}
+input[type=range]{padding:0;accent-color:#b65cff}
+textarea{resize:vertical;min-height:75px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+ border:0;border-radius:9px;padding:13px;
+ font-weight:bold;cursor:pointer;
+}
+.generate{
+ width:100%;background:linear-gradient(90deg,#9136dc,#d044cb);
+ color:white;margin-top:18px;font-size:15px;
+}
+.download{
+ width:100%;background:#13a56a;color:white;
+ margin-top:10px;font-size:15px;
+}
+canvas{
+ display:block;width:100%;height:auto;
+ border-radius:10px;
+ box-shadow:0 0 25px #9136dc44;
+}
+.preview{text-align:center}
+.hint{color:#aaa3b8;font-size:12px;line-height:1.6}
+.template-info{color:#c9b4e5;font-size:12px;margin-top:7px}
+footer{text-align:center;padding:25px;color:#a39ab2;font-size:12px}
+
+/* Floating WhatsApp button */
+.whatsapp-float{
+ position:fixed;
+ bottom:22px;
+ right:18px;
+ width:62px;
+ height:62px;
+ border-radius:50%;
+ background:#25D366;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ box-shadow:0 4px 20px #25d36688;
+ z-index:9999;
+ text-decoration:none;
+ transition:.2s;
+}
+.whatsapp-float:hover{transform:scale(1.1)}
+.whatsapp-float svg{width:36px;height:36px;fill:white}
+
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ header h1{font-size:20px}
+ .logo{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👻 GHOST HACKER</div>
+ <h1>NEW YEAR CARD STUDIO 2027</h1>
+ <p>Design Your Own Unique New Year Greeting Card</p>
+</header>
+
+<div class="container">
+<div class="layout">
+
+<section class="panel">
+<h2>🎨 CARD CUSTOMIZER</h2>
+
+<label>Your Name</label>
+<input id="username" maxlength="30" placeholder="Enter your name" value="Your Name">
+
+<label>Your Message</label>
+<textarea id="message" maxlength="180">Wishing you happiness, success, love and endless beautiful moments. May this year bring new opportunities!</textarea>
+
+<label>Choose Card Template</label>
+<select id="template">
+ <option value="royal">👑 Royal Gold</option>
+ <option value="galaxy">🌌 Galaxy Universe</option>
+ <option value="fireworks">🎆 Fireworks Celebration</option>
+ <option value="love">❤️ Love & Celebration</option>
+ <option value="snow">❄️ Winter Wonderland</option>
+ <option value="neon">💜 Neon Party</option>
+ <option value="nature">🌿 Nature Green</option>
+ <option value="ocean">🌊 Blue Ocean</option>
+ <option value="luxury">✨ Black Luxury</option>
+ <option value="sunset">🌅 Sunset Dreams</option>
+ <option value="minimal">🤍 Minimal White</option>
+ <option value="pink">🌸 Pink Fantasy</option>
+</select>
+
+<label>Customize Colors</label>
+<div class="row">
+ <div><label>Background</label><input type="color" id="bgColor" value="#251044"></div>
+ <div><label>Accent</label><input type="color" id="accentColor" value="#ffd978"></div>
+ <div><label>Text</label><input type="color" id="textColor" value="#ffffff"></div>
+ <div><label>Border</label><input type="color" id="borderColor" value="#ffd978"></div>
+</div>
+
+<label>Font Style</label>
+<select id="font">
+ <option value="Georgia">Elegant Georgia</option>
+ <option value="Arial">Modern Arial</option>
+ <option value="Impact">Bold Impact</option>
+ <option value="cursive">Creative Cursive</option>
+ <option value="serif">Classic Serif</option>
+ <option value="monospace">Digital Mono</option>
+</select>
+
+<label>Text Size</label>
+<input type="range" id="fontSize" min="25" max="65" value="38">
+
+<label>Upload Your Photo</label>
+<input type="file" id="photo" accept="image/*">
+<button id="removePhoto" type="button" style="background:#45334f;color:white;width:100%;margin-top:8px">REMOVE PHOTO</button>
+
+<label>Decorations</label>
+<select id="decoration">
+ <option value="fireworks">🎆 Fireworks</option>
+ <option value="stars">⭐ Stars</option>
+ <option value="snow">❄️ Snowflakes</option>
+ <option value="hearts">❤️ Hearts</option>
+ <option value="confetti">🎉 Confetti</option>
+ <option value="none">No Decorations</option>
+</select>
+
+<label>Your Emojis</label>
+<input id="emoji" maxlength="12" value="🎉✨🥳">
+
+<button class="generate" id="generate">✨ UPDATE MY CARD</button>
+<button class="download" id="download">📥 DOWNLOAD CARD PNG</button>
+
+<p class="hint">Every downloaded card contains ITS GHOST branding.</p>
+</section>
+
+<section class="panel preview">
+<h2>🎆 LIVE CARD PREVIEW</h2>
+<canvas id="card" width="900" height="1200"></canvas>
+<p class="hint">Customize your card and download it.</p>
+</section>
+
+</div>
+</div>
+
+<footer>
+© 2027 ghost hacker | NEW YEAR CARD STUDIO ❤️
+</footer>
+
+<!-- WhatsApp floating icon -->
+<a class="whatsapp-float"
+   id="whatsappButton"
+   href="#"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Join GHOST HACKER WhatsApp Channel"
+   title="Join Our WhatsApp Channel">
+
+<svg viewBox="0 0 32 32">
+<path d="M16.04 3C8.86 3 3.02 8.78 3.02 15.9c0 2.26.6 4.47 1.74 6.4L3 29l6.9-1.8a13.2 13.2 0 0 0 6.13 1.5h.01c7.17 0 13.01-5.78 13.01-12.9A12.85 12.85 0 0 0 16.04 3zm0 23.5h-.01c-1.86 0-3.68-.5-5.26-1.43l-.38-.23-4.09 1.07 1.09-3.96-.25-.4a10.66 10.66 0 0 1-1.64-5.65c0-5.88 4.76-10.66 10.56-10.66 2.8 0 5.44 1.1 7.42 3.1a10.56 10.56 0 0 1 3.09 7.52c0 5.88-4.76 10.64-10.53 10.64zm5.8-7.97c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.6-.95-.84-1.6-1.88-1.79-2.2-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.74-1.79-1.01-2.45-.27-.64-.54-.55-.74-.56h-.63c-.21 0-.56.08-.86.4-.3.32-1.12 1.1-1.12 2.69 0 1.58 1.15 3.11 1.31 3.33.16.22 2.26 3.43 5.48 4.81.77.33 1.37.53 1.84.68.77.25 1.47.21 2.02.13.62-.09 1.9-.77 2.17-1.52.27-.75.27-1.39.19-1.52-.08-.14-.3-.22-.62-.38z"/>
+</svg>
+</a>
+
+<!-- Edit this one link to your own channel -->
+<script>
+const WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029VbEMO8NAe5VtCjVv3T3b";
+document.getElementById("whatsappButton").href =
+ WHATSAPP_CHANNEL_LINK.startsWith("https://whatsapp.com/") ||
+ WHATSAPP_CHANNEL_LINK.startsWith("https://www.whatsapp.com/")
+ ? WHATSAPP_CHANNEL_LINK : "#";
+</script>
+
+<script>
+const canvas=document.getElementById("card");
+const ctx=canvas.getContext("2d");
+let userPhoto=null;
+
+const templates={
+ royal:["#21102b","#a46b24","#ffe29a"],
+ galaxy:["#090b30","#35107b","#b9a5ff"],
+ fireworks:["#100b20","#8c183e","#ffd477"],
+ love:["#390c27","#a3285a","#ffb4ce"],
+ snow:["#092c49","#347caa","#e5f8ff"],
+ neon:["#10051e","#4b176d","#f4a7ff"],
+ nature:["#092a1d","#26714c","#b7ffca"],
+ ocean:["#071d36","#146f9a","#9beaff"],
+ luxury:["#090909","#35302a","#e6cb83"],
+ sunset:["#411323","#ba5936","#ffda9b"],
+ minimal:["#e8e7e3","#ffffff","#222222"],
+ pink:["#3c102d","#ad4386","#ffd4ec"]
+};
+
+function el(id){return document.getElementById(id)}
+
+function drawBackground(){
+ const bg=el("bgColor").value;
+ const accent=el("accentColor").value;
+ const border=el("borderColor").value;
+ const t=el("template").value;
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,900,1200);
+
+ let g=ctx.createLinearGradient(0,0,900,1200);
+ g.addColorStop(0,bg);
+ g.addColorStop(.55,templates[t][1]);
+ g.addColorStop(1,bg);
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,900,1200);
+
+ let glow=ctx.createRadialGradient(450,490,30,450,490,650);
+ glow.addColorStop(0,accent+"33");
+ glow.addColorStop(1,"transparent");
+ ctx.fillStyle=glow;
+ ctx.fillRect(0,0,900,1200);
+
+ ctx.strokeStyle=border;
+ ctx.lineWidth=5;
+ ctx.strokeRect(27,27,846,1146);
+ ctx.globalAlpha=.4;
+ ctx.lineWidth=2;
+ ctx.strokeRect(43,43,814,1114);
+ ctx.globalAlpha=1;
+}
+
+function drawDecorations(){
+ const type=el("decoration").value;
+ const accent=el("accentColor").value;
+ if(type==="none")return;
+
+ for(let i=0;i<75;i++){
+  let x=55+Math.random()*790;
+  let y=70+Math.random()*1050;
+  ctx.globalAlpha=.25+Math.random()*.6;
+  ctx.fillStyle=i%2===0?accent:"#ffffff";
+
+  if(type==="fireworks"){
+   ctx.beginPath();
+   ctx.arc(x,y,Math.random()*3+1,0,Math.PI*2);
+   ctx.fill();
+  }else{
+   let symbols={
+    stars:"✦",snow:"❄",hearts:"♥",confetti:"▪"
+   };
+   ctx.font="22px Arial";
+   ctx.fillText(symbols[type],x,y);
+  }
+ }
+ ctx.globalAlpha=1;
+
+ if(type==="fireworks"){
+  [[150,210],[750,240],[450,160]].forEach(p=>{
+   for(let i=0;i<24;i++){
+    let a=i*Math.PI/12;
+    ctx.strokeStyle=accent;
+    ctx.globalAlpha=.7;
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(p[0]+Math.cos(a)*12,p[1]+Math.sin(a)*12);
+    ctx.lineTo(p[0]+Math.cos(a)*65,p[1]+Math.sin(a)*65);
+    ctx.stroke();
+   }
+  });
+  ctx.globalAlpha=1;
+ }
+}
+
+function drawPhoto(){
+ if(!userPhoto)return;
+ const x=300,y=170,w=300,h=230;
+ ctx.save();
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,28);
+ ctx.clip();
+
+ let ratio=Math.max(w/userPhoto.width,h/userPhoto.height);
+ let sw=userPhoto.width*ratio;
+ let sh=userPhoto.height*ratio;
+ ctx.drawImage(userPhoto,x+(w-sw)/2,y+(h-sh)/2,sw,sh);
+ ctx.restore();
+
+ ctx.strokeStyle=el("accentColor").value;
+ ctx.lineWidth=7;
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,28);
+ ctx.stroke();
+}
+
+function wrapText(text,x,y,maxWidth,lineHeight,font,color,maxLines){
+ ctx.font=font;
+ ctx.fillStyle=color;
+ ctx.textAlign="center";
+ const words=text.split(/\s+/);
+ let line="",lines=[];
+
+ for(let word of words){
+  let test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth && line){
+   lines.push(line);
+   line=word;
+  }else line=test;
+ }
+ if(line)lines.push(line);
+
+ lines.slice(0,maxLines).forEach((l,i)=>{
+  ctx.fillText(l,x,y+i*lineHeight);
+ });
+}
+
+function renderCard(){
+ const name=el("username").value.trim()||"Your Name";
+ const message=el("message").value.trim();
+ const accent=el("accentColor").value;
+ const textColor=el("textColor").value;
+ const font=el("font").value;
+ const size=Number(el("fontSize").value);
+ const emoji=el("emoji").value;
+
+ ctx.clearRect(0,0,900,1200);
+ drawBackground();
+ drawDecorations();
+ drawPhoto();
+
+ ctx.textAlign="center";
+ ctx.fillStyle=accent;
+ ctx.font="bold 35px "+font;
+ ctx.fillText("A SPECIAL GREETING",450,125);
+
+ let y=userPhoto?500:420;
+
+ ctx.fillStyle=textColor;
+ ctx.shadowColor=accent;
+ ctx.shadowBlur=18;
+ ctx.font="bold 108px "+font;
+ ctx.fillText("HAPPY",450,y);
+
+ ctx.font="bold 100px "+font;
+ ctx.fillText("NEW YEAR",450,y+125);
+
+ ctx.fillStyle=accent;
+ ctx.font="bold 145px "+font;
+ ctx.fillText("2027",450,y+285);
+ ctx.shadowBlur=0;
+
+ ctx.strokeStyle=accent;
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.moveTo(170,y+320);
+ ctx.lineTo(730,y+320);
+ ctx.stroke();
+
+ ctx.fillStyle=textColor;
+ ctx.font="bold "+size+"px "+font;
+ ctx.fillText("DEAR "+name.toUpperCase(),450,y+390);
+
+ wrapText(message,450,y+455,680,43,
+ "28px Arial",textColor,3);
+
+ if(emoji){
+  ctx.font="42px Arial";
+  ctx.fillText(emoji,450,y+590);
+ }
+
+ // Permanent GHOST HACKER branding
+ ctx.fillStyle=accent;
+ ctx.font="bold 53px Arial";
+ ctx.shadowColor=accent;
+ ctx.shadowBlur=15;
+ ctx.fillText("GHOST HACKER",450,1130);
+ ctx.shadowBlur=0;
+
+ ctx.fillStyle=textColor;
+ ctx.font="16px Arial";
+ ctx.fillText("NEW YEAR CARD STUDIO",450,1160);
+}
+
+function render(){
+ const colors=templates[el("template").value];
+ el("bgColor").value=colors[0];
+ el("accentColor").value=colors[2];
+ el("borderColor").value=colors[2];
+ el("textColor").value=el("template").value==="minimal"?"#222222":"#ffffff";
+ renderCard();
+}
+
+el("template").addEventListener("change",render);
+
+[
+ "username","message","bgColor","accentColor",
+ "borderColor","textColor","font","fontSize",
+ "decoration","emoji"
+].forEach(id=>{
+ el(id).addEventListener("input",renderCard);
+});
+
+el("photo").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("Please select a valid image.");
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>{
+   userPhoto=img;
+   renderCard();
+  };
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+});
+
+el("removePhoto").onclick=()=>{
+ userPhoto=null;
+ el("photo").value="";
+ renderCard();
+};
+
+el("generate").onclick=renderCard;
+
+el("download").onclick=()=>{
+ try{
+  const a=document.createElement("a");
+  a.download="GHOST-New-Year-Card.png";
+  a.href=canvas.toDataURL("image/png");
+  a.click();
+ }catch(e){
+  alert("Unable to download. Please try again.");
+ }
+};
+
+render();
+</script>
+</body>
+</html>
